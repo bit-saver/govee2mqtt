@@ -150,6 +150,17 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Apply tag to version
         run: ./scripts/apply-tag.sh
+      # The deprecated builder's own cosign no longer finds these signatures,
+      # so verify them here and pass --no-cosign-verify to the builder.
+      - name: Verify base image signatures
+        run: |
+          identity="$(yq '.cosign.base_identity' addon/build.yaml)"
+          for image in $(yq '.build_from[]' addon/build.yaml); do
+            docker run --rm ghcr.io/sigstore/cosign/cosign:v2.6.6 verify \
+              --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+              --certificate-identity-regexp "$identity" \
+              "$image" > /dev/null
+          done
       - name: Build and Publish Home Assistant Add On
         uses: home-assistant/builder@2026.02.1
         with:
@@ -157,6 +168,7 @@ jobs:
             --amd64 \
             --aarch64 \
             --cosign \
+            --no-cosign-verify \
             --target /data/addon
       - name: Push addon version to repo
         run: |
@@ -198,6 +210,15 @@ jobs:
           registry: https://ghcr.io
           username: ${{ github.repository_owner }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Verify base image signatures
+        run: |
+          identity="$(yq '.cosign.base_identity' addon/build.yaml)"
+          for image in $(yq '.build_from[]' addon/build.yaml); do
+            docker run --rm ghcr.io/sigstore/cosign/cosign:v2.6.6 verify \
+              --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+              --certificate-identity-regexp "$identity" \
+              "$image" > /dev/null
+          done
       - name: Test Build Home Assistant Add On
         uses: home-assistant/builder@2026.02.1
         with:
@@ -206,4 +227,5 @@ jobs:
             --amd64 \
             --aarch64 \
             --cosign \
+            --no-cosign-verify \
             --target /data/addon
