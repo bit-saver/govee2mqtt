@@ -28,7 +28,6 @@ pub async fn enumerate_all_entites(state: &StateHandle) -> anyhow::Result<Entity
     let devices = state.devices().await;
 
     for d in &devices {
-        // One bad device must not stop the others from registering
         if let Err(err) = enumerate_entities_for_device(d, state, &mut entities)
             .await
             .with_context(|| format!("Config::for_device({d})"))
