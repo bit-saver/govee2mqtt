@@ -260,7 +260,11 @@ impl LanDevice {
         .await
     }
 
-    pub async fn set_scene_code(&self, scene_code: u16, scence_param: String) -> anyhow::Result<()> {
+    pub async fn set_scene_code(
+        &self,
+        scene_code: u16,
+        scence_param: String,
+    ) -> anyhow::Result<()> {
         let encoded = Base64HexBytes::encode_for_sku(
             "Generic:Light",
             &SetSceneCode::new(scene_code, scence_param),

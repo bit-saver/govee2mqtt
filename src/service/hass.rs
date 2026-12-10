@@ -609,9 +609,7 @@ async fn run_mqtt_loop(
 
         router.route(oneclick_topic(), mqtt_oneclick).await?;
         router.route(diys_topic(), mqtt_diys).await?;
-        router
-            .route(diy_code_topic(), mqtt_diy_code)
-            .await?;
+        router.route(diy_code_topic(), mqtt_diy_code).await?;
         router.route(purge_cache_topic(), mqtt_purge_caches).await?;
         router
             .route(
