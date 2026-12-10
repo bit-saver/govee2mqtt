@@ -596,9 +596,9 @@ struct ControlDeviceCapability {
 struct ControlDeviceResponse {
     #[serde(rename = "requestId")]
     pub request_id: String,
-    pub code: u32,
+    pub code: Option<u32>,
     #[serde(rename = "msg")]
-    pub message: String,
+    pub message: Option<String>,
 
     pub capability: ControlDeviceResponseCapability,
 }
@@ -631,9 +631,9 @@ struct GetDeviceStateRequestPayload {
 struct GetDeviceStateResponse {
     #[serde(rename = "requestId")]
     pub request_id: String,
-    pub code: u32,
+    pub code: Option<u32>,
     #[serde(rename = "msg")]
-    pub message: String,
+    pub message: Option<String>,
     pub payload: HttpDeviceState,
 }
 
@@ -666,8 +666,8 @@ pub struct DeviceCapabilityState {
 #[derive(Deserialize, Serialize, Debug)]
 #[cfg_attr(debug_assertions, serde(deny_unknown_fields))]
 struct GetDevicesResponse {
-    pub code: u32,
-    pub message: String,
+    pub code: Option<u32>,
+    pub message: Option<String>,
     pub data: Vec<HttpDeviceInfo>,
 }
 
@@ -1124,6 +1124,22 @@ mod test {
         let resp: GetDeviceScenesResponse =
             from_json(&include_str!("../test-data/scenes_general_group.json")).unwrap();
         k9::assert_matches_snapshot!(format!("{resp:#?}"));
+    }
+
+    #[test]
+    fn responses_without_code_or_msg() {
+        let _: GetDeviceStateResponse = from_json(
+            r#"{"requestId":"uuid","msg":null,
+                "payload":{"sku":"H6072","device":"AA:BB","capabilities":[]}}"#,
+        )
+        .unwrap();
+        let _: ControlDeviceResponse = from_json(
+            r#"{"requestId":"uuid","msg":null,
+                "capability":{"type":"devices.capabilities.on_off",
+                    "instance":"powerSwitch","value":1,"state":{"status":"success"}}}"#,
+        )
+        .unwrap();
+        let _: GetDevicesResponse = from_json(r#"{"message":null,"data":[]}"#).unwrap();
     }
 
     const GET_DEVICE_STATE_EXAMPLE: &str = include_str!("../test-data/get_device_state.json");
