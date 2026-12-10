@@ -1,0 +1,919 @@
+GetDeviceScenesResponse {
+    request_id: "uuid",
+    code: None,
+    message: None,
+    payload: GetDeviceScenesResponsePayload {
+        sku: "GeneralGroup",
+        device: "19459856",
+        capabilities: [
+            DeviceCapability {
+                kind: DynamicScene,
+                instance: "lightScene",
+                parameters: Some(
+                    Enum {
+                        options: [
+                            EnumOption {
+                                name: "Bonfire",
+                                value: Object {
+                                    "id": Number(5),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Sunset glow",
+                                value: Object {
+                                    "id": Number(3),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Sandstorm",
+                                value: Object {
+                                    "id": Number(46),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Moonlight Sprinkles",
+                                value: Object {
+                                    "id": Number(85),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Illuminating Yellow",
+                                value: Object {
+                                    "id": Number(104),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Forest",
+                                value: Object {
+                                    "id": Number(1),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Field Breeze",
+                                value: Object {
+                                    "id": Number(116),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Aurora",
+                                value: Object {
+                                    "id": Number(4),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Fantasy Island",
+                                value: Object {
+                                    "id": Number(113),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Forest Night",
+                                value: Object {
+                                    "id": Number(89),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Stream",
+                                value: Object {
+                                    "id": Number(51),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Glacier",
+                                value: Object {
+                                    "id": Number(50),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Ice World",
+                                value: Object {
+                                    "id": Number(115),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Waterfall",
+                                value: Object {
+                                    "id": Number(52),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Ocean",
+                                value: Object {
+                                    "id": Number(2),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Classic Blue",
+                                value: Object {
+                                    "id": Number(101),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Night Sky Romance",
+                                value: Object {
+                                    "id": Number(88),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Starry Sky",
+                                value: Object {
+                                    "id": Number(6),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Very Peri",
+                                value: Object {
+                                    "id": Number(103),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Starry Night Sleepwalking",
+                                value: Object {
+                                    "id": Number(84),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Falling Cherry Blossom",
+                                value: Object {
+                                    "id": Number(114),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Candy Cane",
+                                value: Object {
+                                    "id": Number(20),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Halloween",
+                                value: Object {
+                                    "id": Number(11),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Warm Welcome",
+                                value: Object {
+                                    "id": Number(72),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Candlelight Dinner",
+                                value: Object {
+                                    "id": Number(107),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Christmas Bell",
+                                value: Object {
+                                    "id": Number(21),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Christmas",
+                                value: Object {
+                                    "id": Number(12),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Surprise Gift",
+                                value: Object {
+                                    "id": Number(109),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Easter",
+                                value: Object {
+                                    "id": Number(53),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Christmas B",
+                                value: Object {
+                                    "id": Number(82),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Graduation Ceremony",
+                                value: Object {
+                                    "id": Number(105),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Dine Together",
+                                value: Object {
+                                    "id": Number(73),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Breathtaking Exploration",
+                                value: Object {
+                                    "id": Number(22),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Halloween B",
+                                value: Object {
+                                    "id": Number(83),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Valentine's Day",
+                                value: Object {
+                                    "id": Number(55),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Party",
+                                value: Object {
+                                    "id": Number(74),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Carnival",
+                                value: Object {
+                                    "id": Number(54),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Family Day",
+                                value: Object {
+                                    "id": Number(56),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Sweet Memories",
+                                value: Object {
+                                    "id": Number(108),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Love Anniversary",
+                                value: Object {
+                                    "id": Number(106),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Dance Party",
+                                value: Object {
+                                    "id": Number(110),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Drizzle",
+                                value: Object {
+                                    "id": Number(14),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Spring Shower",
+                                value: Object {
+                                    "id": Number(13),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Sprinkle",
+                                value: Object {
+                                    "id": Number(18),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Morning Dew",
+                                value: Object {
+                                    "id": Number(58),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Heavy Fog",
+                                value: Object {
+                                    "id": Number(59),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Sunny Rain",
+                                value: Object {
+                                    "id": Number(16),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Sunny",
+                                value: Object {
+                                    "id": Number(57),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Snowing",
+                                value: Object {
+                                    "id": Number(60),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Thunderstorm",
+                                value: Object {
+                                    "id": Number(15),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Heavy Rain",
+                                value: Object {
+                                    "id": Number(17),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Mars",
+                                value: Object {
+                                    "id": Number(64),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Jupiter",
+                                value: Object {
+                                    "id": Number(65),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Saturn",
+                                value: Object {
+                                    "id": Number(66),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Cosmic Echoes",
+                                value: Object {
+                                    "id": Number(61),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Uranus",
+                                value: Object {
+                                    "id": Number(99),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Interstellar Voyage",
+                                value: Object {
+                                    "id": Number(62),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Earth",
+                                value: Object {
+                                    "id": Number(40),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Milky\u{a0}Way",
+                                value: Object {
+                                    "id": Number(39),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Vast Cosmos",
+                                value: Object {
+                                    "id": Number(63),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Space\u{a0}Walk",
+                                value: Object {
+                                    "id": Number(38),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Meteor",
+                                value: Object {
+                                    "id": Number(41),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Leisure",
+                                value: Object {
+                                    "id": Number(69),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Joyful",
+                                value: Object {
+                                    "id": Number(9),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Work",
+                                value: Object {
+                                    "id": Number(70),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Relaxation",
+                                value: Object {
+                                    "id": Number(27),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Spritual",
+                                value: Object {
+                                    "id": Number(28),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Soothing",
+                                value: Object {
+                                    "id": Number(7),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Dreamland",
+                                value: Object {
+                                    "id": Number(8),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Peaceful",
+                                value: Object {
+                                    "id": Number(29),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Meditation",
+                                value: Object {
+                                    "id": Number(26),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Mysterious",
+                                value: Object {
+                                    "id": Number(10),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Robot Battle",
+                                value: Object {
+                                    "id": Number(33),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Hot Blooded",
+                                value: Object {
+                                    "id": Number(35),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "The Matrix",
+                                value: Object {
+                                    "id": Number(30),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Futuristic World",
+                                value: Object {
+                                    "id": Number(23),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Electronic Science",
+                                value: Object {
+                                    "id": Number(32),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "City Night Scene",
+                                value: Object {
+                                    "id": Number(87),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Cyberpunk",
+                                value: Object {
+                                    "id": Number(31),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Intergalactic Adventure",
+                                value: Object {
+                                    "id": Number(92),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Incoming Combat",
+                                value: Object {
+                                    "id": Number(25),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Basketball",
+                                value: Object {
+                                    "id": Number(98),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Baseball",
+                                value: Object {
+                                    "id": Number(94),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Leisure & Puzzle",
+                                value: Object {
+                                    "id": Number(91),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Comedies",
+                                value: Object {
+                                    "id": Number(37),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Business Simulation",
+                                value: Object {
+                                    "id": Number(90),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Suspense",
+                                value: Object {
+                                    "id": Number(36),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Soccer",
+                                value: Object {
+                                    "id": Number(97),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Football",
+                                value: Object {
+                                    "id": Number(96),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Puck",
+                                value: Object {
+                                    "id": Number(95),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Ferris Wheel",
+                                value: Object {
+                                    "id": Number(112),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Mystery & Detective",
+                                value: Object {
+                                    "id": Number(93),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Exercise",
+                                value: Object {
+                                    "id": Number(71),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Wonderland",
+                                value: Object {
+                                    "id": Number(24),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Fairy Tale",
+                                value: Object {
+                                    "id": Number(34),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Fairytale Land",
+                                value: Object {
+                                    "id": Number(111),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Mondrian",
+                                value: Object {
+                                    "id": Number(45),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "American Vintage",
+                                value: Object {
+                                    "id": Number(79),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Peach Fuzz",
+                                value: Object {
+                                    "id": Number(102),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Rococo",
+                                value: Object {
+                                    "id": Number(44),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Bohemian",
+                                value: Object {
+                                    "id": Number(80),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Morandi",
+                                value: Object {
+                                    "id": Number(43),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Young & Energetic",
+                                value: Object {
+                                    "id": Number(78),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Cottagecore",
+                                value: Object {
+                                    "id": Number(76),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Macaron",
+                                value: Object {
+                                    "id": Number(42),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Dream Bubbles",
+                                value: Object {
+                                    "id": Number(86),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Viva Magenta",
+                                value: Object {
+                                    "id": Number(100),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Classical Elegance",
+                                value: Object {
+                                    "id": Number(75),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Street Punk",
+                                value: Object {
+                                    "id": Number(77),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Alarm",
+                                value: Object {
+                                    "id": Number(47),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "A.T.Field",
+                                value: Object {
+                                    "id": Number(48),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                            EnumOption {
+                                name: "Berserk",
+                                value: Object {
+                                    "id": Number(49),
+                                    "paramId": Number(0),
+                                },
+                                extras: {},
+                            },
+                        ],
+                    },
+                ),
+                alarm_type: None,
+                event_state: None,
+            },
+        ],
+    },
+}

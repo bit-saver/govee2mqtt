@@ -541,9 +541,10 @@ impl GoveeApiClient {
 struct GetDeviceScenesResponse {
     #[serde(rename = "requestId")]
     pub request_id: String,
-    pub code: u32,
+    // Group devices omit code and send a null msg
+    pub code: Option<u32>,
     #[serde(rename = "msg")]
-    pub message: String,
+    pub message: Option<String>,
     pub payload: GetDeviceScenesResponsePayload,
 }
 
@@ -1115,6 +1116,13 @@ mod test {
     #[test]
     fn get_device_scenes() {
         let resp: GetDeviceScenesResponse = from_json(&SCENE_LIST).unwrap();
+        k9::assert_matches_snapshot!(format!("{resp:#?}"));
+    }
+
+    #[test]
+    fn get_device_scenes_general_group() {
+        let resp: GetDeviceScenesResponse =
+            from_json(&include_str!("../test-data/scenes_general_group.json")).unwrap();
         k9::assert_matches_snapshot!(format!("{resp:#?}"));
     }
 

@@ -1,0 +1,803 @@
+{
+  "requestId": "uuid",
+  "msg": null,
+  "payload": {
+    "sku": "GeneralGroup",
+    "device": "19459856",
+    "capabilities": [
+      {
+        "type": "devices.capabilities.dynamic_scene",
+        "instance": "lightScene",
+        "parameters": {
+          "dataType": "ENUM",
+          "options": [
+            {
+              "name": "Bonfire",
+              "value": {
+                "id": 5,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Sunset glow",
+              "value": {
+                "id": 3,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Sandstorm",
+              "value": {
+                "id": 46,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Moonlight Sprinkles",
+              "value": {
+                "id": 85,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Illuminating Yellow",
+              "value": {
+                "id": 104,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Forest",
+              "value": {
+                "id": 1,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Field Breeze",
+              "value": {
+                "id": 116,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Aurora",
+              "value": {
+                "id": 4,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Fantasy Island",
+              "value": {
+                "id": 113,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Forest Night",
+              "value": {
+                "id": 89,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Stream",
+              "value": {
+                "id": 51,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Glacier",
+              "value": {
+                "id": 50,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Ice World",
+              "value": {
+                "id": 115,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Waterfall",
+              "value": {
+                "id": 52,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Ocean",
+              "value": {
+                "id": 2,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Classic Blue",
+              "value": {
+                "id": 101,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Night Sky Romance",
+              "value": {
+                "id": 88,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Starry Sky",
+              "value": {
+                "id": 6,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Very Peri",
+              "value": {
+                "id": 103,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Starry Night Sleepwalking",
+              "value": {
+                "id": 84,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Falling Cherry Blossom",
+              "value": {
+                "id": 114,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Candy Cane",
+              "value": {
+                "id": 20,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Halloween",
+              "value": {
+                "id": 11,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Warm Welcome",
+              "value": {
+                "id": 72,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Candlelight Dinner",
+              "value": {
+                "id": 107,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Christmas Bell",
+              "value": {
+                "id": 21,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Christmas",
+              "value": {
+                "id": 12,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Surprise Gift",
+              "value": {
+                "id": 109,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Easter",
+              "value": {
+                "id": 53,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Christmas B",
+              "value": {
+                "id": 82,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Graduation Ceremony",
+              "value": {
+                "id": 105,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Dine Together",
+              "value": {
+                "id": 73,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Breathtaking Exploration",
+              "value": {
+                "id": 22,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Halloween B",
+              "value": {
+                "id": 83,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Valentine's Day",
+              "value": {
+                "id": 55,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Party",
+              "value": {
+                "id": 74,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Carnival",
+              "value": {
+                "id": 54,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Family Day",
+              "value": {
+                "id": 56,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Sweet Memories",
+              "value": {
+                "id": 108,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Love Anniversary",
+              "value": {
+                "id": 106,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Dance Party",
+              "value": {
+                "id": 110,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Drizzle",
+              "value": {
+                "id": 14,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Spring Shower",
+              "value": {
+                "id": 13,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Sprinkle",
+              "value": {
+                "id": 18,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Morning Dew",
+              "value": {
+                "id": 58,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Heavy Fog",
+              "value": {
+                "id": 59,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Sunny Rain",
+              "value": {
+                "id": 16,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Sunny",
+              "value": {
+                "id": 57,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Snowing",
+              "value": {
+                "id": 60,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Thunderstorm",
+              "value": {
+                "id": 15,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Heavy Rain",
+              "value": {
+                "id": 17,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Mars",
+              "value": {
+                "id": 64,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Jupiter",
+              "value": {
+                "id": 65,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Saturn",
+              "value": {
+                "id": 66,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Cosmic Echoes",
+              "value": {
+                "id": 61,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Uranus",
+              "value": {
+                "id": 99,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Interstellar Voyage",
+              "value": {
+                "id": 62,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Earth",
+              "value": {
+                "id": 40,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Milky Way",
+              "value": {
+                "id": 39,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Vast Cosmos",
+              "value": {
+                "id": 63,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Space Walk",
+              "value": {
+                "id": 38,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Meteor",
+              "value": {
+                "id": 41,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Leisure",
+              "value": {
+                "id": 69,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Joyful",
+              "value": {
+                "id": 9,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Work",
+              "value": {
+                "id": 70,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Relaxation",
+              "value": {
+                "id": 27,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Spritual",
+              "value": {
+                "id": 28,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Soothing",
+              "value": {
+                "id": 7,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Dreamland",
+              "value": {
+                "id": 8,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Peaceful",
+              "value": {
+                "id": 29,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Meditation",
+              "value": {
+                "id": 26,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Mysterious",
+              "value": {
+                "id": 10,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Robot Battle",
+              "value": {
+                "id": 33,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Hot Blooded",
+              "value": {
+                "id": 35,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "The Matrix",
+              "value": {
+                "id": 30,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Futuristic World",
+              "value": {
+                "id": 23,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Electronic Science",
+              "value": {
+                "id": 32,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "City Night Scene",
+              "value": {
+                "id": 87,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Cyberpunk",
+              "value": {
+                "id": 31,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Intergalactic Adventure",
+              "value": {
+                "id": 92,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Incoming Combat",
+              "value": {
+                "id": 25,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Basketball",
+              "value": {
+                "id": 98,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Baseball",
+              "value": {
+                "id": 94,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Leisure & Puzzle",
+              "value": {
+                "id": 91,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Comedies",
+              "value": {
+                "id": 37,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Business Simulation",
+              "value": {
+                "id": 90,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Suspense",
+              "value": {
+                "id": 36,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Soccer",
+              "value": {
+                "id": 97,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Football",
+              "value": {
+                "id": 96,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Puck",
+              "value": {
+                "id": 95,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Ferris Wheel",
+              "value": {
+                "id": 112,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Mystery & Detective",
+              "value": {
+                "id": 93,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Exercise",
+              "value": {
+                "id": 71,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Wonderland",
+              "value": {
+                "id": 24,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Fairy Tale",
+              "value": {
+                "id": 34,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Fairytale Land",
+              "value": {
+                "id": 111,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Mondrian",
+              "value": {
+                "id": 45,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "American Vintage",
+              "value": {
+                "id": 79,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Peach Fuzz",
+              "value": {
+                "id": 102,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Rococo",
+              "value": {
+                "id": 44,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Bohemian",
+              "value": {
+                "id": 80,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Morandi",
+              "value": {
+                "id": 43,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Young & Energetic",
+              "value": {
+                "id": 78,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Cottagecore",
+              "value": {
+                "id": 76,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Macaron",
+              "value": {
+                "id": 42,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Dream Bubbles",
+              "value": {
+                "id": 86,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Viva Magenta",
+              "value": {
+                "id": 100,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Classical Elegance",
+              "value": {
+                "id": 75,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Street Punk",
+              "value": {
+                "id": 77,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Alarm",
+              "value": {
+                "id": 47,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "A.T.Field",
+              "value": {
+                "id": 48,
+                "paramId": 0
+              }
+            },
+            {
+              "name": "Berserk",
+              "value": {
+                "id": 49,
+                "paramId": 0
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
