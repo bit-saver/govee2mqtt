@@ -283,71 +283,6 @@ impl GoveeUndocumentedApi {
         Ok(resp)
     }
 
-    #[allow(dead_code)]
-    pub fn invalidate_community_login(&self) {
-        crate::cache::invalidate_key("undoc-api", "community-login").ok();
-    }
-
-    /// Login to community-api.govee.com and return the bearer token.
-    /// No longer used for Tap-to-Run: Govee rejects this token on exec-plat/home.
-    #[allow(dead_code)]
-    pub async fn login_community(&self) -> anyhow::Result<String> {
-        cache_get(
-            CacheGetOptions {
-                topic: "undoc-api",
-                key: "community-login",
-                soft_ttl: ONE_DAY,
-                hard_ttl: HALF_DAY,
-                negative_ttl: Duration::from_secs(10),
-                allow_stale: false,
-            },
-            async {
-                let response = reqwest::Client::builder()
-                    .timeout(Duration::from_secs(60))
-                    .build()?
-                    .request(Method::POST, "https://community-api.govee.com/os/v1/login")
-                    .json(&serde_json::json!({
-                        "email": self.email,
-                        "password": self.password,
-                    }))
-                    .send()
-                    .await?;
-
-                #[derive(Deserialize, Debug)]
-                #[allow(non_snake_case, dead_code)]
-                struct Response {
-                    data: ResponseData,
-                    message: String,
-                    status: u64,
-                }
-
-                #[derive(Deserialize, Debug)]
-                #[allow(non_snake_case, dead_code)]
-                struct ResponseData {
-                    email: String,
-                    expiredAt: u64,
-                    headerUrl: String,
-                    id: u64,
-                    nickName: String,
-                    token: String,
-                }
-
-                let resp: Response = http_response_body(response).await?;
-
-                let ts_ms = std::time::SystemTime::now()
-                    .duration_since(std::time::UNIX_EPOCH)
-                    .expect("unix epoch in the past")
-                    .as_millis();
-
-                let ttl_ms = resp.data.expiredAt as u128 - ts_ms;
-                let ttl = Duration::from_millis(ttl_ms as u64).min(ONE_DAY);
-
-                Ok(CacheComputeResult::WithTtl(resp.data.token, ttl))
-            },
-        )
-        .await
-    }
-
     pub async fn get_scenes_for_device(sku: &str) -> anyhow::Result<Vec<LightEffectCategory>> {
         let key = format!("scenes-{sku}");
 
@@ -415,11 +350,7 @@ impl GoveeUndocumentedApi {
         }])
     }
 
-    /// Fetch the saved Tap-to-Run (one-click) shortcuts.
-    /// `account_token` must be the main app2.govee.com account token.
-    /// Govee used to accept the community-api.govee.com token here, but
-    /// since early November 2026 it rejects that one with
-    /// `{"status":401,"message":"authorization token is invalid"}`.
+    /// `account_token` is the app2.govee.com account token
     pub async fn get_saved_one_click_shortcuts(
         &self,
         account_token: &str,
