@@ -12,15 +12,7 @@ docker:
 	docker build .
 
 addon:
-	docker run \
-		--rm \
-		--privileged \
-		-v /var/run/docker.sock:/var/run/docker.sock \
-		-v ./addon:/data \
-			ghcr.io/home-assistant/amd64-builder:latest \
-			--all \
-			--test \
-			--target /data
+	docker buildx build addon
 
 # This will start hass on http://localhost:7123
 container:

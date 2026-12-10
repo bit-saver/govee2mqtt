@@ -8,8 +8,19 @@ on:
     tags:
       - "20*"
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref_type == 'tag' && 'release' || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   IMAGE: ghcr.io/bit-saver/govee2mqtt
+  ADDON_BASE: ghcr.io/home-assistant/base-debian:bookworm
+  ADDON_BASE_IDENTITY: https://github.com/home-assistant/docker-base/.*
+  ADDON_LABELS: |
+    io.hass.type=app
+    io.hass.name=Govee to MQTT Bridge (bits)
+    io.hass.description=Control Govee Devices
+    io.hass.url=https://github.com/bit-saver/govee2mqtt
 
 jobs:
   build:
@@ -133,57 +144,90 @@ jobs:
           docker buildx imagetools inspect ${{ env.IMAGE }}:${{ steps.meta.outputs.version }}
   addon:
     if: ${{ github.event_name != 'pull_request' }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     needs:
       - merge
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            os: ubuntu-24.04
+          - arch: aarch64
+            os: ubuntu-24.04-arm
     permissions:
-      contents: write
+      contents: read
       id-token: write
       packages: write
+    outputs:
+      # Both legs derive the same string from the same commit
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v6
-      - name: Login to GHCR
-        uses: docker/login-action@v4
         with:
-          registry: https://ghcr.io
-          username: ${{ github.repository_owner }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: false
       - name: Apply tag to version
-        run: ./scripts/apply-tag.sh
-      # The deprecated builder's own cosign no longer finds these signatures,
-      # so verify them here and pass --no-cosign-verify to the builder.
-      - name: Verify base image signatures
+        id: version
         run: |
-          identity="$(yq '.cosign.base_identity' addon/build.yaml)"
-          for image in $(yq '.build_from[]' addon/build.yaml); do
-            docker run --rm ghcr.io/sigstore/cosign/cosign:v2.6.6 verify \
-              --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-              --certificate-identity-regexp "$identity" \
-              "$image" > /dev/null
-          done
+          ./scripts/apply-tag.sh
+          version="$(sed -n 's/^version: "\(.*\)"$/\1/p' addon/config.yaml)"
+          test -n "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
       - name: Build and Publish Home Assistant Add On
-        uses: home-assistant/builder@2026.02.1
+        uses: home-assistant/builder/actions/build-image@2026.09.0
         with:
-          args: |
-            --amd64 \
-            --aarch64 \
-            --cosign \
-            --no-cosign-verify \
-            --target /data/addon
+          arch: ${{ matrix.arch }}
+          context: addon
+          image: ${{ env.IMAGE }}-${{ matrix.arch }}
+          image-tags: |
+            ${{ steps.version.outputs.version }}
+            latest
+          version: ${{ steps.version.outputs.version }}
+          labels: ${{ env.ADDON_LABELS }}
+          build-args: GOVEE2MQTT_TAG=${{ github.ref_name }}
+          push: "true"
+          cache-gha: "false"
+          cosign-base-verify: ${{ env.ADDON_BASE }}
+          cosign-base-identity: ${{ env.ADDON_BASE_IDENTITY }}
+          container-registry-password: ${{ secrets.GITHUB_TOKEN }}
+
+  bump:
+    if: ${{ github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    needs:
+      - addon
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
       - name: Push addon version to repo
+        env:
+          TAG_NAME: ${{ needs.addon.outputs.version }}
         run: |
+          # apply-tag.sh falls back to this commit's own date and hash
+          test -n "$TAG_NAME"
+          ./scripts/apply-tag.sh
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B main
           git add addon/config.yaml
           if ! git diff --staged --quiet; then
-            git commit -m "Update addon version [skip ci]"
+            git commit -m "Update addon version"
             git push origin main
           fi
 
   test-addon:
     if: ${{ ! ( github.event_name == 'push' && github.ref_type == 'tag' ) }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            os: ubuntu-24.04
+          - arch: aarch64
+            os: ubuntu-24.04-arm
     needs:
       # Note! Despite the dependency edge here to the build steps above,
       # this test-addon build flow will build the addon from the latest
@@ -200,32 +244,26 @@ jobs:
       - build
     permissions:
       contents: read
-      id-token: write
-      packages: read
     steps:
       - uses: actions/checkout@v6
-      - name: Login to GHCR
-        uses: docker/login-action@v4
         with:
-          registry: https://ghcr.io
-          username: ${{ github.repository_owner }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Verify base image signatures
-        run: |
-          identity="$(yq '.cosign.base_identity' addon/build.yaml)"
-          for image in $(yq '.build_from[]' addon/build.yaml); do
-            docker run --rm ghcr.io/sigstore/cosign/cosign:v2.6.6 verify \
-              --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-              --certificate-identity-regexp "$identity" \
-              "$image" > /dev/null
-          done
+          persist-credentials: false
       - name: Test Build Home Assistant Add On
-        uses: home-assistant/builder@2026.02.1
+        uses: home-assistant/builder/actions/build-image@2026.09.0
         with:
-          args: |
-            --test \
-            --amd64 \
-            --aarch64 \
-            --cosign \
-            --no-cosign-verify \
-            --target /data/addon
+          arch: ${{ matrix.arch }}
+          context: addon
+          image: ${{ env.IMAGE }}-${{ matrix.arch }}
+          image-tags: test
+          version: test
+          labels: ${{ env.ADDON_LABELS }}
+          push: "false"
+          cache-gha: "false"
+          container-registry-password: ${{ secrets.GITHUB_TOKEN }}
+      # build-image only verifies the base image when it pushes, so do it
+      # here with the cosign it just installed
+      - name: Verify base image signature
+        uses: home-assistant/builder/actions/cosign-verify@2026.09.0
+        with:
+          image: ${{ env.ADDON_BASE }}
+          cosign-identity: ${{ env.ADDON_BASE_IDENTITY }}
